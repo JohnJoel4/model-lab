@@ -1,0 +1,71 @@
+# Runs every notebook from top to bottom on a clean machine, then commits the outputs.
+# Start it by hand from the Actions tab, or by changing the code.
+name: Run notebooks
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Notebook to run, e.g. 03-segmentation (empty = all)"
+        default: ""
+  push:
+    branches: [main]
+    paths: [lab.py, requirements.txt, scripts/build_notebooks.py, .github/workflows/run-notebooks.yml]
+permissions:
+  contents: read
+concurrency:
+  group: notebooks
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        notebook: [01-classification, 02-detection, 03-segmentation, 04-depth, 05-vision-language, 06-speech, 07-generation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Free disk space for the image models
+        if: matrix.notebook == '07-generation'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: Install
+        if: ${{ !inputs.only || inputs.only == matrix.notebook }}
+        run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt nbconvert ipykernel
+      - name: Run
+        if: ${{ !inputs.only || inputs.only == matrix.notebook }}
+        working-directory: notebooks
+        run: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 ${{ matrix.notebook }}.ipynb
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.only || inputs.only == matrix.notebook }}
+        with:
+          name: ${{ matrix.notebook }}
+          path: |
+            notebooks/${{ matrix.notebook }}.ipynb
+            results/
+            figures/
+          if-no-files-found: error
+  commit:
+    needs: run
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/out }
+      - name: Commit outputs of the notebooks that passed
+        run: |
+          # Take only each notebook's own files, so an old copy never replaces a new one.
+          for d in /tmp/out/*/; do
+            n=$(basename "$d"); k=${n%%-*}
+            [ -f "$d/results/$n.json" ] || continue
+            cp "$d/notebooks/$n.ipynb" notebooks/; cp "$d/results/$n.json" results/; cp "$d"/figures/$k-*.png figures/
+          done
+          git config user.name "John Joel Mota"
+          git config user.email "106423946+JohnJoel4@users.noreply.github.com"
+          git add notebooks results figures
+          git diff --cached --quiet || { git commit -m "Update notebook outputs from a clean run"; git pull --rebase; git push; }
