@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "notebooks"
-RAW = "https://colab.research.google.com/github/JohnJoel4/ResNet-50/blob/main/notebooks/"
+RAW = "https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/notebooks/"
 SETUP = '''import os, sys
 if "google.colab" in sys.modules and not os.path.exists("/content/model-lab"):
-    !git clone -q https://github.com/JohnJoel4/ResNet-50 /content/model-lab
+    !git clone -q https://github.com/JohnJoel4/model-lab /content/model-lab
     !pip install -q -r /content/model-lab/requirements.txt
 sys.path.insert(0, "/content/model-lab" if "google.colab" in sys.modules else "..")
 import numpy as np, torch, matplotlib.pyplot as plt
