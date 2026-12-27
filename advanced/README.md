@@ -1,10 +1,10 @@
 # Advanced Model Lab
 
-Each notebook runs independently. The table shows the checked-in CPU runs. Click **Run** for a fresh Colab session. The notebooks default to the full experiment.
+Each notebook runs independently. The table shows the checked-in CPU and GPU runs. Click **Run** for a fresh Colab session. The notebooks default to the full experiment.
 
 | Notebook | Question | Evidence | Colab |
 |---|---|---|---|
-| [08-scale](08-scale.ipynb) | Qwen2.5 Instruct 0.5B / 3B / 7B on ticket routing | Partial • 16 cases • 0.5B 37.5% [data](artifacts/08-scale.json) [plot](artifacts/08-scale.svg) | [Run](https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/advanced/08-scale.ipynb) |
+| [08-scale](08-scale.ipynb) | Qwen2.5 Instruct 0.5B / 3B / 7B on ticket routing | Measured on Tesla T4 • 16 cases • 0.5B 37.5% · 3B 93.75% · 7B 100% [data](artifacts/08-scale.json) [plot](artifacts/08-scale.svg) | [Run](https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/advanced/08-scale.ipynb) |
 | [09-retrieval](09-retrieval.ipynb) | BM25 / MiniLM / BGE on support article search | Measured • 24 cases • BM25 0.667 · MiniLM 0.979 · BGE 1.000 [data](artifacts/09-retrieval.json) [plot](artifacts/09-retrieval.svg) | [Run](https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/advanced/09-retrieval.ipynb) |
 | [10-context](10-context.ipynb) | Full context / BM25 top 3 on depot code lookup | Measured • 12 cases • Full context 91.7% · BM25 top 3 100.0% [data](artifacts/10-context.json) [plot](artifacts/10-context.svg) | [Run](https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/advanced/10-context.ipynb) |
 | [11-reasoning](11-reasoning.ipynb) | Qwen2.5 1.5B / DeepSeek-R1-Distill-Qwen 1.5B on arithmetic | Pilot • 3 cases • Qwen2.5 0.0% · DeepSeek 0.0% [data](artifacts/11-reasoning.json) [plot](artifacts/11-reasoning.svg) | [Run](https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/advanced/11-reasoning.ipynb) |
@@ -23,7 +23,7 @@ Each notebook runs independently. The table shows the checked-in CPU runs. Click
 
 ## Reading the evidence
 
-- **08 and 13** share the ticket fixture. Review the invalid-answer count before interpreting a low score. The 0.5B run alone cannot establish a scaling trend. The quantized run uses NF4, a four-bit codebook with FP16 computation, distinct from uniform INT4.
+- **08 and 13** share the ticket fixture. Review the invalid-answer count before interpreting a low score. On the same 16 synthetic tickets, 0.5B routed 6 correctly, 3B routed 15 and 7B routed 16. All returned valid labels. Moving from 3B to 7B corrected one ticket while median latency rose from 86.7 to 153.0 ms on a Tesla T4. The sample is too small to establish a general scaling trend. The quantized run uses NF4, a four-bit codebook with FP16 computation, distinct from uniform INT4.
 - **09** reports mean reciprocal rank. Rank 1 earns 1, rank 2 earns 0.5. All three methods placed the right document first on all twelve literal queries. On paraphrases, MRR was 0.334 for BM25, 0.958 for MiniLM and 1.000 for BGE. The tiny hand-authored corpus makes these diagnostic examples.
 - **10** keeps the model and questions fixed. Compare retrieval recall, prompt length and exact answers to separate missing context from generation errors. All records fit in the context window.
 - **11** checks both the numeric answer and the final-line format. Check token limits and parse failures before attributing a miss to arithmetic.
