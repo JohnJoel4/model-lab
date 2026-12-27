@@ -1,0 +1,30 @@
+# Runs the short code samples from the articles, so they keep working.
+name: Check examples
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["examples/**", .github/workflows/check-examples.yml]
+permissions: { contents: read }
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt
+      - name: Run each example
+        working-directory: examples
+        run: |
+          fail=0
+          for f in sam_largest_mask yolo_detect confidence_check depth_map clip_scores word_error_rate; do
+            echo "=== $f"; python $f.py 2>err.txt || { tail -15 err.txt; fail=1; }
+          done
+          echo "=== sdxl_image, short CPU version (the article's code needs a graphics card)"
+          sed -e 's/torch.float16/torch.bfloat16/; s/"cuda"/"cpu"/; s/num_inference_steps=20/height=256, width=256, num_inference_steps=2/' sdxl_image.py > sdxl_cpu.py
+          python sdxl_cpu.py 2>err.txt && ls -l lighthouse.png || { tail -15 err.txt; fail=1; }
+          exit $fail

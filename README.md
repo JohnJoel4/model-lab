@@ -49,6 +49,7 @@ The first run downloads model weights and test photos. Everything works without 
 | `notebooks/` | The seven comparisons, with their outputs saved |
 | `lab.py` | Shared timing, intervals, chart style and data download |
 | `scripts/build_notebooks.py` | Source of the notebooks: edit here, then run it |
+| `examples/` | The short code samples from the articles, ready to run |
 | `results/`, `figures/` | What the last clean run produced |
 | `archive/resnet-50/` | The single-model ResNet-50 experiment this repository started as |
 
