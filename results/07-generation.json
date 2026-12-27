@@ -1,0 +1,25 @@
+{
+  "notebook": "07-generation",
+  "hardware": "AMD EPYC 9V74 80-Core Processor, 2 threads",
+  "device": "cpu",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.3",
+  "models": {
+    "SD 1.5": {
+      "params_M": 1370.3,
+      "pixels": 512,
+      "seconds": 129.4,
+      "dtype": "torch.bfloat16"
+    },
+    "SDXL Base": {
+      "params_M": 3469.0,
+      "pixels": 1024,
+      "seconds": 938.8,
+      "dtype": "torch.bfloat16"
+    }
+  },
+  "prompt": "A miniature green lighthouse on a rocky island, two sailboats, morning mist, watercolor on textured paper",
+  "seed": 42,
+  "steps": 20,
+  "guidance": 7.0
+}

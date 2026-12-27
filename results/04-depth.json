@@ -1,0 +1,52 @@
+{
+  "notebook": "04-depth",
+  "hardware": "AMD EPYC 7763 64-Core Processor, 2 threads",
+  "device": "cpu",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.3",
+  "models": {
+    "MiDaS DPT-Hybrid": {
+      "params_M": 122.4,
+      "median_ms": 1655.2,
+      "runs_ms": [
+        1654.7,
+        1655.2,
+        1658.9,
+        1673.7,
+        1653.1
+      ],
+      "peak_gpu_MiB": null,
+      "rank_correlation": 0.9364,
+      "median_error_px": 1.845,
+      "mean_error_px": 2.828,
+      "disparity_range_px": [
+        8.6,
+        57.9
+      ]
+    },
+    "Depth Anything V2 S": {
+      "params_M": 24.8,
+      "median_ms": 1418.2,
+      "runs_ms": [
+        1413.8,
+        1418.2,
+        1415.0,
+        1418.9,
+        1423.4
+      ],
+      "peak_gpu_MiB": null,
+      "rank_correlation": 0.9771,
+      "median_error_px": 1.155,
+      "mean_error_px": 1.554,
+      "disparity_range_px": [
+        8.6,
+        57.9
+      ]
+    }
+  },
+  "agreement": {
+    "astronaut": 0.9541,
+    "coffee": 0.9538,
+    "cat": 0.9071
+  }
+}

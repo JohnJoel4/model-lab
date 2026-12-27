@@ -1,0 +1,53 @@
+{
+  "notebook": "02-detection",
+  "hardware": "AMD EPYC 9V45 96-Core Processor, 2 threads",
+  "device": "cpu",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.3",
+  "models": {
+    "YOLOv8n": {
+      "params_M": 3.2,
+      "median_ms": 20.6,
+      "runs_ms": [
+        20.6,
+        20.7,
+        20.2,
+        20.4,
+        20.7
+      ],
+      "peak_gpu_MiB": null,
+      "n": 100,
+      "mAP": 0.4566,
+      "mAP50": 0.6241,
+      "mAP_small": 0.3013,
+      "mAP_medium": 0.4747,
+      "mAP_large": 0.6994
+    },
+    "Faster R-CNN": {
+      "params_M": 41.8,
+      "median_ms": 1515.8,
+      "runs_ms": [
+        1508.2,
+        1511.8,
+        1515.8,
+        1588.1,
+        1533.6
+      ],
+      "peak_gpu_MiB": null,
+      "n": 100,
+      "mAP": 0.4668,
+      "mAP50": 0.6995,
+      "mAP_small": 0.3526,
+      "mAP_medium": 0.4849,
+      "mAP_large": 0.6327
+    }
+  },
+  "example": {
+    "image_id": 9590,
+    "labelled_objects": 29,
+    "boxes_at_0.40": {
+      "YOLOv8n": 14,
+      "Faster R-CNN": 29
+    }
+  }
+}

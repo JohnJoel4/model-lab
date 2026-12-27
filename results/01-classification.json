@@ -1,0 +1,99 @@
+{
+  "notebook": "01-classification",
+  "hardware": "AMD EPYC 7763 64-Core Processor, 2 threads",
+  "device": "cpu",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.3",
+  "models": {
+    "ResNet-50": {
+      "params_M": 25.6,
+      "median_ms": 67.0,
+      "runs_ms": [
+        67.9,
+        67.5,
+        67.0,
+        66.6,
+        66.5
+      ],
+      "peak_gpu_MiB": null,
+      "n": 500,
+      "top1": 0.816,
+      "top1_ci95": [
+        0.7797,
+        0.8475
+      ],
+      "top5": 0.962,
+      "mean_confidence": 0.3905,
+      "photo_top5": [
+        [
+          "crash helmet",
+          0.088
+        ],
+        [
+          "football helmet",
+          0.0861
+        ],
+        [
+          "space shuttle",
+          0.0425
+        ],
+        [
+          "neck brace",
+          0.0187
+        ],
+        [
+          "stretcher",
+          0.0156
+        ]
+      ]
+    },
+    "ViT-B/16": {
+      "params_M": 86.6,
+      "median_ms": 234.1,
+      "runs_ms": [
+        234.1,
+        233.9,
+        233.3,
+        235.4,
+        260.3
+      ],
+      "peak_gpu_MiB": null,
+      "n": 500,
+      "top1": 0.814,
+      "top1_ci95": [
+        0.7775,
+        0.8457
+      ],
+      "top5": 0.96,
+      "mean_confidence": 0.8422,
+      "photo_top5": [
+        [
+          "oxygen mask",
+          0.1695
+        ],
+        [
+          "space shuttle",
+          0.1479
+        ],
+        [
+          "gasmask",
+          0.0234
+        ],
+        [
+          "breastplate",
+          0.0189
+        ],
+        [
+          "bobsled",
+          0.0088
+        ]
+      ]
+    }
+  },
+  "paired": {
+    "only_resnet_right": 22,
+    "only_vit_right": 21,
+    "both_wrong": 71,
+    "mcnemar_exact_p": 1.0
+  }
+}

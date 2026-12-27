@@ -1,0 +1,76 @@
+{
+  "notebook": "05-vision-language",
+  "hardware": "AMD EPYC 7763 64-Core Processor, 2 threads",
+  "device": "cpu",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.3",
+  "models": {
+    "CLIP ViT-B/32": {
+      "params_M": 151.3,
+      "median_ms": 122.2,
+      "runs_ms": [
+        148.6,
+        121.8,
+        124.5,
+        122.2,
+        121.5
+      ],
+      "peak_gpu_MiB": null,
+      "n": 100,
+      "caption_top1": 0.82,
+      "caption_top1_ci95": [
+        0.7333,
+        0.883
+      ],
+      "caption_top5": 0.99
+    },
+    "BLIP base": {
+      "params_M": 224.0,
+      "median_ms": 1159.9,
+      "runs_ms": [
+        1163.2,
+        1158.6,
+        1159.9,
+        1172.3,
+        1151.1
+      ],
+      "peak_gpu_MiB": null,
+      "n": 100,
+      "clip_similarity": 0.2902,
+      "human_caption_similarity": 0.3052,
+      "preferred_over_human": 0.31
+    }
+  },
+  "photo": {
+    "blip_caption": "a young man in an orange space suit holding a helmet",
+    "clip_with_answer": {
+      "an astronaut in a spacesuit": 0.9991150498390198,
+      "a firefighter in uniform": 0.00011443051334936172,
+      "a pilot inside a cockpit": 0.0007694339728914201,
+      "an empty room": 1.0875096450035926e-06
+    },
+    "clip_without_answer": {
+      "a firefighter in uniform": 0.954748809337616,
+      "a plate of food": 0.009473956190049648,
+      "a sports car": 0.02670357935130596,
+      "an empty room": 0.009073677472770214
+    }
+  },
+  "examples": [
+    {
+      "image_id": 2923,
+      "blip": "a field of tall grass",
+      "human": "A marsh area with egrets and shrimp boats"
+    },
+    {
+      "image_id": 5001,
+      "blip": "a group of people",
+      "human": "A group of people cutting a ribbon on a street."
+    },
+    {
+      "image_id": 1268,
+      "blip": "a woman taking a picture of a swan",
+      "human": "A beautiful woman taking a picture with her smart phone."
+    }
+  ]
+}
