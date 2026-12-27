@@ -322,7 +322,7 @@ ax.set_yticks(range(4), ["SAM, its own pick", "SAM, largest of its three", "SAM,
 ax.set(xlim=(-.02, 1.15), xlabel="Overlap with the human outline (IoU)", title="Each dot is one person, 40 photos"); ax.set_xticks(np.arange(0, 1.1, .2))
 lab.figure(fig, "03-segmentation-accuracy")
 lab.save("03", "segmentation", models=summary, sam_best_of_three=oracle, sam_largest_of_three=largest, example=example, per_image=rows)''',
-"## Limits\nMask R-CNN was trained on COCO people and is tested on COCO people, so this is its home ground; SAM can outline things Mask R-CNN has no class for. "Take the largest" suits whole people; it would be the wrong rule for picking out a small part. The prompt point comes from the true outline, which is a help only SAM receives. COCO's outlines are rough polygons.",
+"## Limits\nMask R-CNN was trained on COCO people and is tested on COCO people, so this is its home ground; SAM can outline things Mask R-CNN has no class for. Taking the largest mask suits whole people; it would be the wrong rule for picking out a small part. The prompt point comes from the true outline, which is a help only SAM receives. COCO's outlines are rough polygons.",
 ]
 
 NB["04-depth"] = [
