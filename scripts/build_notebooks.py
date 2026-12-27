@@ -1,12 +1,15 @@
-"""Builds the seven notebooks from the plain-text cells below, so diffs stay readable."""
+"""Builds the seven notebooks from the plain-text cells below, so diffs stay readable.
+
+Saved outputs are kept when a notebook's code is unchanged and cleared when it changes.
+The workflow then runs only the notebooks without outputs."""
 import json
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "notebooks"
-RAW = "https://colab.research.google.com/github/JohnJoel4/model-lab/blob/main/notebooks/"
+RAW = "https://colab.research.google.com/github/JohnJoel4/ResNet-50/blob/main/notebooks/"
 SETUP = '''import os, sys
 if "google.colab" in sys.modules and not os.path.exists("/content/model-lab"):
-    !git clone -q https://github.com/JohnJoel4/model-lab /content/model-lab
+    !git clone -q https://github.com/JohnJoel4/ResNet-50 /content/model-lab
     !pip install -q -r /content/model-lab/requirements.txt
 sys.path.insert(0, "/content/model-lab" if "google.colab" in sys.modules else "..")
 import numpy as np, torch, matplotlib.pyplot as plt
@@ -58,7 +61,7 @@ single''',
 """## 500 labelled photos
 Imagenette is a 10-class slice of ImageNet. Its own validation split mixes in ImageNet *training* photos, which both models have already seen. So only files named `ILSVRC2012_val_*` are used here: the 50 real validation photos for each of the 10 classes.
 
-Both models still choose between all 1,000 labels. These 10 classes are easy ones, so expect higher scores than on full ImageNet.""",
+Both models still choose between all 1,000 labels, so a near-duplicate label ("tape player" for "cassette player") counts as wrong.""",
 '''import tarfile
 from collections import Counter
 archive = lab.download("https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz")
@@ -90,7 +93,15 @@ from scipy.stats import binomtest
 only_a, only_b = int((a & ~b).sum()), int((~a & b).sum())
 p_value = float(binomtest(only_a, only_a + only_b).pvalue) if only_a + only_b else 1.0
 paired = {"only_resnet_right": only_a, "only_vit_right": only_b, "both_wrong": int((~a & ~b).sum()), "mcnemar_exact_p": round(p_value, 4)}
-print(summary); print(paired)''',
+per_class = []
+for k in sorted(set(truth.tolist())):
+    here = truth == k
+    row = {"class": labels[k], "n": int(here.sum())}
+    for name, (_, idx) in preds.items():
+        first = idx[here, 0]; wrong = Counter(labels[j] for j in first.tolist() if j != k).most_common(1)
+        row[name] = round(float((first == k).mean()), 4); row[name + " most common mistake"] = list(wrong[0]) if wrong else None
+    per_class.append(row)
+print(summary); print(paired); per_class''',
 '''fig, axes = plt.subplots(1, 2, figsize=(12, 4), layout="constrained")
 names = list(summary)
 for i, (n, c) in enumerate(zip(names, [A, B])):
@@ -105,8 +116,20 @@ for ax, t in zip(axes, ["Top-1 accuracy, 500 photos (95% interval)", "Stated con
     ax.set_yticks(range(2), names); ax.invert_yaxis(); ax.set(title=t)
 axes[0].set_xlim(0, 1); axes[1].set_xlim(0, 1.45); axes[1].set_xticks([0, .5, 1])
 lab.figure(fig, "01-classification-accuracy")
-lab.save("01", "classification", models=summary, paired=paired)''',
-"## Limits\nTen easy classes, 500 photos. The intervals show how much sampling luck remains. Confidence comparisons depend on how each checkpoint was trained (the ResNet weights used label smoothing and mixing, which push scores down), so a lower score is not a worse model.",
+lab.save("01", "classification", models=summary, paired=paired, per_class=per_class)''',
+"## Where they go wrong\nThe mistakes are not spread evenly.",
+'''rows = sorted(per_class, key=lambda r: r["ResNet-50"] + r["ViT-B/16"])
+fig, ax = plt.subplots(figsize=(11, 4.6), layout="constrained")
+for i, r in enumerate(rows):
+    a, b = r["ResNet-50"], r["ViT-B/16"]
+    ax.plot([a, b], [i, i], color="#cbd5e1", lw=2, zorder=1)
+    ax.scatter(a, i - .09, color=A, s=70, zorder=2, label="ResNet-50" if i == 0 else None)
+    ax.scatter(b, i + .09, color=B, s=70, zorder=2, label="ViT-B/16" if i == 0 else None)
+ax.set_yticks(range(len(rows)), [r["class"] for r in rows]); ax.invert_yaxis()
+ax.set(xlim=(0, 1.03), xlabel="Share of 50 photos labelled correctly", title="Accuracy by class"); ax.grid(axis="x", color="#e2e8f0"); ax.set_axisbelow(True)
+ax.legend(frameon=False, loc="lower left")
+lab.figure(fig, "01-classification-classes")''',
+"## Limits\nTen classes, 500 photos. The intervals show how much sampling luck remains. Confidence comparisons depend on how each checkpoint was trained (the ResNet weights used label smoothing and mixing, which push scores down), so a lower score is not a worse model.",
 ]
 
 NB["02-detection"] = [
@@ -158,7 +181,11 @@ for name, fn in models.items():
     with contextlib.redirect_stdout(io.StringIO()):
         ev = COCOeval(gt, gt.loadRes(rows), "bbox"); ev.params.imgIds = ids
         ev.evaluate(); ev.accumulate(); ev.summarize()
-    _, t = lab.bench(lambda: fn(images[ids[0]]))
+    # Scoring needs every weak box; everyday use does not. Time each at its library's default cut-off.
+    if name == "Faster R-CNN": rcnn.roi_heads.score_thresh = 0.05
+    speed = [lab.bench(lambda: fn(images[i], 0.25 if name == "YOLOv8n" else 0.05), repeats=3)[1]["median_ms"] for i in ids[:10]]
+    rcnn.roi_heads.score_thresh = 0.001
+    t = dict(median_ms=round(float(np.median(speed)), 1), per_photo_ms=speed, threads=torch.get_num_threads())
     summary[name] = dict(params_M=size[name], **t, n=len(ids), mAP=round(ev.stats[0], 4), mAP50=round(ev.stats[1], 4),
                          mAP_small=round(ev.stats[3], 4), mAP_medium=round(ev.stats[4], 4), mAP_large=round(ev.stats[5], 4))
 summary''',
@@ -186,7 +213,7 @@ for k, (n, c) in enumerate(zip(summary, [A, B])):
     axes[1].text(summary[n]["median_ms"], k, f"  {summary[n]['median_ms']:,.0f} ms", va="center")
 axes[0].set_xticks(x, ["All", "Small objects", "Medium", "Large"]); axes[0].legend(frameon=False)
 axes[0].set_title("COCO mAP, 100 photos (higher is better)")
-axes[1].set_yticks([0, 1], list(summary)); axes[1].invert_yaxis(); axes[1].set_title("Time per photo"); axes[1].margins(x=.3)
+axes[1].set_yticks([0, 1], list(summary)); axes[1].invert_yaxis(); axes[1].set_title("Time per photo (median of 10)"); axes[1].margins(x=.3)
 lab.figure(fig, "02-detection-accuracy")
 lab.save("02", "detection", models=summary, example={"image_id": pick, "labelled_objects": n_true, "boxes_at_0.40": shown})''',
 "## Limits\nmAP on 100 photos is noisy, especially by object size, and is not comparable to published figures on all 5,000. YOLO resizes to 640 px while Faster R-CNN uses about 800 px, which costs it time and helps it with small objects.",
@@ -254,7 +281,9 @@ example = {"point": point, "sam_quality": quality.round(3).tolist(), "sam_mask_s
            "chosen": best, "agreement_iou": round(iou(masks[best], person), 4) if person is not None else None}
 example''',
 """## 40 people with hand-drawn outlines
-The first 40 COCO validation photos whose largest person covers at least 5% of the picture. The prompt is the most interior point of the human-drawn outline. IoU is the overlap with that outline: 1.0 is perfect.""",
+The first 40 COCO validation photos whose largest person covers at least 5% of the picture. The prompt is the most interior point of the human-drawn outline. IoU is the overlap with that outline: 1.0 is perfect.
+
+SAM gets three readings: the mask it rates highest, the largest of its three (a rule you could use in practice), and the best of the three (which needs the answer, so it is only a ceiling).""",
 '''import contextlib, io
 from scipy.ndimage import distance_transform_edt
 from pycocotools.coco import COCO
@@ -274,26 +303,26 @@ for meta, ann in cases:
     xy = (int(x) - 1, int(y) - 1)
     m, q = run_sam(im, xy); r = run_rcnn(im, xy)
     each = [iou(k, true) for k in m]
-    rows.append(dict(image_id=meta["id"], sam=each[int(q.argmax())], sam_best=max(each), rcnn=iou(r, true) if r is not None else 0.0, missed=r is None))
+    rows.append(dict(image_id=meta["id"], sam=each[int(q.argmax())], sam_best=max(each), sam_largest=each[int(np.argmax([k.sum() for k in m]))], rcnn=iou(r, true) if r is not None else 0.0, missed=r is None))
 get = lambda k: np.array([r[k] for r in rows])
 _, t_sam = lab.bench(lambda: run_sam(photo, point)); _, t_rcnn = lab.bench(lambda: run_rcnn(photo, point))
 def stats(k):
     v = get(k); return dict(n=len(v), mean_iou=round(float(v.mean()), 4), mean_iou_ci95=lab.bootstrap(lambda ix: v[ix].mean(), len(v)), median_iou=round(float(np.median(v)), 4))
 summary = {"SAM ViT-B": dict(params_M=size["SAM ViT-B"], **t_sam, **stats("sam")),
            "Mask R-CNN": dict(params_M=size["Mask R-CNN"], **t_rcnn, **stats("rcnn"), missed=int(get("missed").sum()))}
-oracle = stats("sam_best")
-print(summary, oracle)''',
-'''fig, ax = plt.subplots(figsize=(11, 3.8), layout="constrained")
+oracle, largest = stats("sam_best"), stats("sam_largest")
+print(summary, oracle, largest)''',
+'''fig, ax = plt.subplots(figsize=(11, 4.6), layout="constrained")
 rng = np.random.default_rng(0)
-for i, (label, k, c) in enumerate([("SAM, its own pick", "sam", A), ("SAM, best of its three", "sam_best", "#7fb2e5"), ("Mask R-CNN", "rcnn", B)]):
+for i, (label, k, c) in enumerate([("SAM, its own pick", "sam", A), ("SAM, largest of its three", "sam_largest", "#4d8fd1"), ("SAM, best of its three", "sam_best", "#7fb2e5"), ("Mask R-CNN", "rcnn", B)]):
     v = get(k); ax.scatter(v, i + rng.uniform(-.17, .17, len(v)), color=c, alpha=.65, s=30, linewidth=0)
     ax.plot([v.mean()] * 2, [i - .32, i + .32], color="#0f172a", lw=2.5)
     ax.text(1.03, i, f"mean {v.mean():.2f}", va="center", weight="bold")
-ax.set_yticks(range(3), ["SAM, its own pick", "SAM, best of its three", "Mask R-CNN"]); ax.invert_yaxis()
+ax.set_yticks(range(4), ["SAM, its own pick", "SAM, largest of its three", "SAM, best of its three", "Mask R-CNN"]); ax.invert_yaxis()
 ax.set(xlim=(-.02, 1.15), xlabel="Overlap with the human outline (IoU)", title="Each dot is one person, 40 photos"); ax.set_xticks(np.arange(0, 1.1, .2))
 lab.figure(fig, "03-segmentation-accuracy")
-lab.save("03", "segmentation", models=summary, sam_best_of_three=oracle, example=example, per_image=rows)''',
-"## Limits\nMask R-CNN was trained on COCO people and is tested on COCO people, so this is its home ground; SAM can outline things Mask R-CNN has no class for. The prompt point comes from the true outline, which is a help only SAM receives. COCO's outlines are rough polygons.",
+lab.save("03", "segmentation", models=summary, sam_best_of_three=oracle, sam_largest_of_three=largest, example=example, per_image=rows)''',
+"## Limits\nMask R-CNN was trained on COCO people and is tested on COCO people, so this is its home ground; SAM can outline things Mask R-CNN has no class for. "Take the largest" suits whole people; it would be the wrong rule for picking out a small part. The prompt point comes from the true outline, which is a help only SAM receives. COCO's outlines are rough polygons.",
 ]
 
 NB["04-depth"] = [
@@ -490,9 +519,9 @@ for i, (n, c) in enumerate(zip(summary, [A, B])):
     left = 0
     for kind, alpha in [("wrong", 1), ("missing", .6), ("extra", .3)]:
         axes[1].barh(i, s[kind], left=left, color=c, alpha=alpha, edgecolor="white", linewidth=2)
-        if s[kind]: axes[1].text(left + s[kind] / 2, i, f"{s[kind]}\\n{kind}", ha="center", va="center", fontsize=8.5, color="white" if alpha == 1 else "#0f172a")
+        if s[kind] > 9: axes[1].text(left + s[kind] / 2, i, s[kind], ha="center", va="center", fontsize=9.5, color="white" if alpha == 1 else "#0f172a")
         left += s[kind]
-for ax, t in zip(axes, ["Word error rate, lower is better (95% interval)", "What went wrong, in words"]):
+for ax, t in zip(axes, ["Word error rate, lower is better (95% interval)", "Mistakes in words: wrong, missing, extra (dark to light)"]):
     ax.set_yticks([0, 1], list(summary)); ax.invert_yaxis(); ax.set_title(t)
 axes[0].margins(x=.2)
 lab.figure(fig, "06-speech-accuracy")
@@ -561,4 +590,11 @@ for name, cells in NB.items():
             cell |= {"execution_count": None, "outputs": []}
         out.append(cell)
     nb = {"cells": out, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-    (OUT / f"{name}.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n")
+    path = OUT / f"{name}.ipynb"
+    if path.exists():
+        old = [c for c in json.loads(path.read_text())["cells"] if c["cell_type"] == "code"]
+        new = [c for c in out if c["cell_type"] == "code"]
+        if ["".join(c["source"]) for c in old] == ["".join(c["source"]) for c in new]:
+            for a, b in zip(old, new):
+                b["outputs"], b["execution_count"] = a["outputs"], a["execution_count"]
+    path.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n")

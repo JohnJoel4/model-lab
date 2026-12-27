@@ -1,5 +1,5 @@
 # Runs every notebook from top to bottom on a clean machine, then commits the outputs.
-# Start it by hand from the Actions tab, or by changing the code.
+# Start it by hand from the Actions tab (runs everything), or change a notebook (runs that one).
 name: Run notebooks
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: [lab.py, requirements.txt, scripts/build_notebooks.py, .github/workflows/run-notebooks.yml]
+    paths: ["notebooks/**"]
 permissions:
   contents: read
 concurrency:
@@ -26,20 +26,34 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Does this notebook need a run?
+        id: todo
+        env:
+          NAME: ${{ matrix.notebook }}
+          ONLY: ${{ inputs.only }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          need=no
+          if [ "$EVENT" = workflow_dispatch ]; then
+            if [ -z "$ONLY" ] || [ "$ONLY" = "$NAME" ]; then need=yes; fi
+          elif jq -e '[.cells[] | select(.cell_type=="code") | .execution_count] | any(. == null)' "notebooks/$NAME.ipynb" >/dev/null; then
+            need=yes  # new or changed code: it has no saved outputs yet
+          fi
+          echo "run=$need" | tee -a "$GITHUB_OUTPUT"
       - name: Free disk space for the image models
-        if: matrix.notebook == '07-generation'
+        if: matrix.notebook == '07-generation' && steps.todo.outputs.run == 'yes'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
       - name: Install
-        if: ${{ !inputs.only || inputs.only == matrix.notebook }}
+        if: steps.todo.outputs.run == 'yes'
         run: |
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements.txt nbconvert ipykernel
       - name: Run
-        if: ${{ !inputs.only || inputs.only == matrix.notebook }}
+        if: steps.todo.outputs.run == 'yes'
         working-directory: notebooks
         run: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 ${{ matrix.notebook }}.ipynb
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.only || inputs.only == matrix.notebook }}
+        if: steps.todo.outputs.run == 'yes'
         with:
           name: ${{ matrix.notebook }}
           path: |
