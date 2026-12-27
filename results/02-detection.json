@@ -1,21 +1,26 @@
 {
   "notebook": "02-detection",
-  "hardware": "AMD EPYC 9V45 96-Core Processor, 2 threads",
+  "hardware": "AMD EPYC 9V74 80-Core Processor, 2 threads",
   "device": "cpu",
   "torch": "2.16.0+cpu",
   "transformers": "4.57.3",
   "models": {
     "YOLOv8n": {
       "params_M": 3.2,
-      "median_ms": 20.6,
-      "runs_ms": [
-        20.6,
-        20.7,
-        20.2,
-        20.4,
-        20.7
+      "median_ms": 39.2,
+      "per_photo_ms": [
+        37.9,
+        49.3,
+        42.5,
+        40.8,
+        38.1,
+        37.9,
+        38.0,
+        51.7,
+        37.9,
+        40.4
       ],
-      "peak_gpu_MiB": null,
+      "threads": 2,
       "n": 100,
       "mAP": 0.4566,
       "mAP50": 0.6241,
@@ -25,15 +30,20 @@
     },
     "Faster R-CNN": {
       "params_M": 41.8,
-      "median_ms": 1515.8,
-      "runs_ms": [
-        1508.2,
-        1511.8,
-        1515.8,
-        1588.1,
-        1533.6
+      "median_ms": 2286.6,
+      "per_photo_ms": [
+        2339.9,
+        1812.2,
+        2233.3,
+        2191.1,
+        2470.4,
+        2449.4,
+        2469.1,
+        1666.2,
+        2455.0,
+        2204.8
       ],
-      "peak_gpu_MiB": null,
+      "threads": 2,
       "n": 100,
       "mAP": 0.4668,
       "mAP50": 0.6995,

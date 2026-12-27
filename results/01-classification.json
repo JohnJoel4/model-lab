@@ -1,19 +1,19 @@
 {
   "notebook": "01-classification",
-  "hardware": "AMD EPYC 7763 64-Core Processor, 2 threads",
+  "hardware": "AMD EPYC 9V45 96-Core Processor, 2 threads",
   "device": "cpu",
   "torch": "2.16.0+cpu",
   "transformers": "4.57.3",
   "models": {
     "ResNet-50": {
       "params_M": 25.6,
-      "median_ms": 67.0,
+      "median_ms": 31.7,
       "runs_ms": [
-        67.9,
-        67.5,
-        67.0,
-        66.6,
-        66.5
+        32.2,
+        31.6,
+        31.9,
+        31.7,
+        31.5
       ],
       "peak_gpu_MiB": null,
       "n": 500,
@@ -49,13 +49,13 @@
     },
     "ViT-B/16": {
       "params_M": 86.6,
-      "median_ms": 234.1,
+      "median_ms": 194.8,
       "runs_ms": [
-        234.1,
-        233.9,
-        233.3,
-        235.4,
-        260.3
+        194.8,
+        199.5,
+        193.6,
+        194.8,
+        195.2
       ],
       "peak_gpu_MiB": null,
       "n": 500,
@@ -95,5 +95,147 @@
     "only_vit_right": 21,
     "both_wrong": 71,
     "mcnemar_exact_p": 1.0
-  }
+  },
+  "per_class": [
+    {
+      "class": "tench",
+      "n": 50,
+      "ResNet-50": 0.98,
+      "ResNet-50 most common mistake": [
+        "bittern",
+        1
+      ],
+      "ViT-B/16": 0.98,
+      "ViT-B/16 most common mistake": [
+        "bittern",
+        1
+      ]
+    },
+    {
+      "class": "English springer",
+      "n": 50,
+      "ResNet-50": 0.92,
+      "ResNet-50 most common mistake": [
+        "Welsh springer spaniel",
+        1
+      ],
+      "ViT-B/16": 0.86,
+      "ViT-B/16 most common mistake": [
+        "Bernese mountain dog",
+        1
+      ]
+    },
+    {
+      "class": "cassette player",
+      "n": 50,
+      "ResNet-50": 0.38,
+      "ResNet-50 most common mistake": [
+        "tape player",
+        22
+      ],
+      "ViT-B/16": 0.46,
+      "ViT-B/16 most common mistake": [
+        "tape player",
+        22
+      ]
+    },
+    {
+      "class": "chain saw",
+      "n": 50,
+      "ResNet-50": 0.94,
+      "ResNet-50 most common mistake": [
+        "power drill",
+        1
+      ],
+      "ViT-B/16": 0.86,
+      "ViT-B/16 most common mistake": [
+        "lumbermill",
+        2
+      ]
+    },
+    {
+      "class": "church",
+      "n": 50,
+      "ResNet-50": 0.44,
+      "ResNet-50 most common mistake": [
+        "bell cote",
+        7
+      ],
+      "ViT-B/16": 0.46,
+      "ViT-B/16 most common mistake": [
+        "monastery",
+        9
+      ]
+    },
+    {
+      "class": "French horn",
+      "n": 50,
+      "ResNet-50": 0.8,
+      "ResNet-50 most common mistake": [
+        "cornet",
+        5
+      ],
+      "ViT-B/16": 0.78,
+      "ViT-B/16 most common mistake": [
+        "cornet",
+        6
+      ]
+    },
+    {
+      "class": "garbage truck",
+      "n": 50,
+      "ResNet-50": 0.96,
+      "ResNet-50 most common mistake": [
+        "cab",
+        1
+      ],
+      "ViT-B/16": 0.94,
+      "ViT-B/16 most common mistake": [
+        "mobile home",
+        1
+      ]
+    },
+    {
+      "class": "gas pump",
+      "n": 50,
+      "ResNet-50": 0.9,
+      "ResNet-50 most common mistake": [
+        "plane",
+        1
+      ],
+      "ViT-B/16": 0.92,
+      "ViT-B/16 most common mistake": [
+        "switch",
+        1
+      ]
+    },
+    {
+      "class": "golf ball",
+      "n": 50,
+      "ResNet-50": 0.88,
+      "ResNet-50 most common mistake": [
+        "croquet ball",
+        2
+      ],
+      "ViT-B/16": 0.92,
+      "ViT-B/16 most common mistake": [
+        "ping-pong ball",
+        1
+      ]
+    },
+    {
+      "class": "parachute",
+      "n": 50,
+      "ResNet-50": 0.96,
+      "ResNet-50 most common mistake": [
+        "bonnet",
+        1
+      ],
+      "ViT-B/16": 0.96,
+      "ViT-B/16 most common mistake": [
+        "mailbag",
+        1
+      ]
+    }
+  ]
 }
