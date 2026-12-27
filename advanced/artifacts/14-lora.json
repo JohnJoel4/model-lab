@@ -1,0 +1,288 @@
+{
+  "experiment": "14-lora",
+  "metric": "Held-out accuracy",
+  "seed": 42,
+  "device": "cpu",
+  "hardware": "x86_64",
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3",
+  "runs": [
+    {
+      "name": "Frozen",
+      "n": 16,
+      "score": 0.0,
+      "median_ms": 1014.915,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "Qwen/Qwen2.5-0.5B-Instruct"
+      },
+      "samples": [
+        {
+          "question": "I need my invoice for April",
+          "expected": "X",
+          "answer": "The ticket number provided",
+          "score": 0,
+          "ms": 942.54
+        },
+        {
+          "question": "My authenticator phone was lost",
+          "expected": "W",
+          "answer": "The ticket provided does",
+          "score": 0,
+          "ms": 1065.07
+        },
+        {
+          "question": "How do I invite a colleague?",
+          "expected": "Y",
+          "answer": "I'm sorry,",
+          "score": 0,
+          "ms": 917.7
+        },
+        {
+          "question": "Where are deleted documents kept?",
+          "expected": "Z",
+          "answer": "The ticket \"Where",
+          "score": 0,
+          "ms": 1143.04
+        },
+        {
+          "question": "A second charge appeared on my card",
+          "expected": "X",
+          "answer": "The ticket you provided",
+          "score": 0,
+          "ms": 939.77
+        },
+        {
+          "question": "Reset my forgotten password",
+          "expected": "W",
+          "answer": "The ticket you provided",
+          "score": 0,
+          "ms": 1154.87
+        },
+        {
+          "question": "Remove a former team member",
+          "expected": "Y",
+          "answer": "The ticket you provided",
+          "score": 0,
+          "ms": 933.35
+        },
+        {
+          "question": "Upload fails for a 2 GB video",
+          "expected": "Z",
+          "answer": "The ticket number provided",
+          "score": 0,
+          "ms": 1304.38
+        },
+        {
+          "question": "Change my plan to annual billing",
+          "expected": "X",
+          "answer": "The ticket type \"",
+          "score": 0,
+          "ms": 972.38
+        },
+        {
+          "question": "The sign-in link expired",
+          "expected": "W",
+          "answer": "The internal queue code",
+          "score": 0,
+          "ms": 1230.82
+        },
+        {
+          "question": "Can two editors share a workspace?",
+          "expected": "Y",
+          "answer": "The answer to this",
+          "score": 0,
+          "ms": 907.77
+        },
+        {
+          "question": "How do I restore an older file version?",
+          "expected": "Z",
+          "answer": "I'm sorry,",
+          "score": 0,
+          "ms": 1057.45
+        },
+        {
+          "question": "I can log in but cannot find my receipt",
+          "expected": "X",
+          "answer": "The ticket indicates that",
+          "score": 0,
+          "ms": 853.46
+        },
+        {
+          "question": "My teammate can log in but needs editor rights",
+          "expected": "Y",
+          "answer": "The ticket provided does",
+          "score": 0,
+          "ms": 1124.07
+        },
+        {
+          "question": "My bill was fine but I am locked out",
+          "expected": "W",
+          "answer": "The ticket provided does",
+          "score": 0,
+          "ms": 934.14
+        },
+        {
+          "question": "Recover a spreadsheet from the trash",
+          "expected": "Z",
+          "answer": "The ticket you provided",
+          "score": 0,
+          "ms": 1139.46
+        }
+      ]
+    },
+    {
+      "name": "LoRA",
+      "n": 16,
+      "score": 0.8125,
+      "median_ms": 739.7249999999999,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "Qwen/Qwen2.5-0.5B-Instruct",
+        "trainable": 540672,
+        "losses": [
+          2.2438735961914062,
+          0.6963163614273071,
+          0.8476258516311646,
+          0.7742129564285278,
+          0.7528843283653259,
+          0.8818687796592712,
+          0.8523032665252686,
+          0.6435189843177795,
+          0.7451960444450378,
+          0.7765191197395325,
+          0.6444580554962158,
+          0.6212290525436401,
+          0.5609894394874573,
+          0.4753085970878601,
+          0.5197151899337769,
+          0.5424617528915405,
+          0.47555914521217346,
+          0.1916712522506714,
+          0.14860618114471436,
+          0.2115713357925415,
+          0.06139427050948143,
+          0.0197940431535244,
+          0.004012020770460367,
+          0.0009349532192572951
+        ],
+        "training_examples": 48
+      },
+      "samples": [
+        {
+          "question": "I need my invoice for April",
+          "expected": "X",
+          "answer": "X",
+          "score": 1,
+          "ms": 747.16
+        },
+        {
+          "question": "My authenticator phone was lost",
+          "expected": "W",
+          "answer": "W",
+          "score": 1,
+          "ms": 632.48
+        },
+        {
+          "question": "How do I invite a colleague?",
+          "expected": "Y",
+          "answer": "Y",
+          "score": 1,
+          "ms": 656.84
+        },
+        {
+          "question": "Where are deleted documents kept?",
+          "expected": "Z",
+          "answer": "Recycled",
+          "score": 0,
+          "ms": 967.22
+        },
+        {
+          "question": "A second charge appeared on my card",
+          "expected": "X",
+          "answer": "X",
+          "score": 1,
+          "ms": 629.34
+        },
+        {
+          "question": "Reset my forgotten password",
+          "expected": "W",
+          "answer": "W",
+          "score": 1,
+          "ms": 811.65
+        },
+        {
+          "question": "Remove a former team member",
+          "expected": "Y",
+          "answer": "Y",
+          "score": 1,
+          "ms": 708.63
+        },
+        {
+          "question": "Upload fails for a 2 GB video",
+          "expected": "Z",
+          "answer": "W",
+          "score": 0,
+          "ms": 677.71
+        },
+        {
+          "question": "Change my plan to annual billing",
+          "expected": "X",
+          "answer": "X",
+          "score": 1,
+          "ms": 921.96
+        },
+        {
+          "question": "The sign-in link expired",
+          "expected": "W",
+          "answer": "W",
+          "score": 1,
+          "ms": 732.29
+        },
+        {
+          "question": "Can two editors share a workspace?",
+          "expected": "Y",
+          "answer": "Y",
+          "score": 1,
+          "ms": 665.27
+        },
+        {
+          "question": "How do I restore an older file version?",
+          "expected": "Z",
+          "answer": "Z",
+          "score": 1,
+          "ms": 792.3
+        },
+        {
+          "question": "I can log in but cannot find my receipt",
+          "expected": "X",
+          "answer": "X",
+          "score": 1,
+          "ms": 782.13
+        },
+        {
+          "question": "My teammate can log in but needs editor rights",
+          "expected": "Y",
+          "answer": "Y",
+          "score": 1,
+          "ms": 675.63
+        },
+        {
+          "question": "My bill was fine but I am locked out",
+          "expected": "W",
+          "answer": "password",
+          "score": 0,
+          "ms": 926.06
+        },
+        {
+          "question": "Recover a spreadsheet from the trash",
+          "expected": "Z",
+          "answer": "Z",
+          "score": 1,
+          "ms": 796.51
+        }
+      ]
+    }
+  ]
+}

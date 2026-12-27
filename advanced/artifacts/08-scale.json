@@ -1,0 +1,170 @@
+{
+  "experiment": "08-scale",
+  "metric": "Routing accuracy",
+  "seed": 42,
+  "device": "cpu",
+  "hardware": "x86_64",
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3",
+  "runs": [
+    {
+      "name": "0.5B",
+      "n": 16,
+      "score": 0.375,
+      "median_ms": 1792.44,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "Qwen/Qwen2.5-0.5B-Instruct",
+        "model_MiB": 1885,
+        "invalid": 0
+      },
+      "samples": [
+        {
+          "question": "I need my invoice for April",
+          "expected": "B",
+          "answer": "A",
+          "score": 0,
+          "ms": 2271.29,
+          "input_tokens": 64,
+          "output_tokens": 2
+        },
+        {
+          "question": "My authenticator phone was lost",
+          "expected": "A",
+          "answer": "A",
+          "score": 1,
+          "ms": 2149.82,
+          "input_tokens": 64,
+          "output_tokens": 2
+        },
+        {
+          "question": "How do I invite a colleague?",
+          "expected": "C",
+          "answer": "C",
+          "score": 1,
+          "ms": 1595.74,
+          "input_tokens": 65,
+          "output_tokens": 2
+        },
+        {
+          "question": "Where are deleted documents kept?",
+          "expected": "D",
+          "answer": "C",
+          "score": 0,
+          "ms": 1515.37,
+          "input_tokens": 64,
+          "output_tokens": 2
+        },
+        {
+          "question": "A second charge appeared on my card",
+          "expected": "B",
+          "answer": "C",
+          "score": 0,
+          "ms": 1819.95,
+          "input_tokens": 65,
+          "output_tokens": 2
+        },
+        {
+          "question": "Reset my forgotten password",
+          "expected": "A",
+          "answer": "A",
+          "score": 1,
+          "ms": 1535.01,
+          "input_tokens": 62,
+          "output_tokens": 2
+        },
+        {
+          "question": "Remove a former team member",
+          "expected": "C",
+          "answer": "A",
+          "score": 0,
+          "ms": 2547.74,
+          "input_tokens": 63,
+          "output_tokens": 2
+        },
+        {
+          "question": "Upload fails for a 2 GB video",
+          "expected": "D",
+          "answer": "C",
+          "score": 0,
+          "ms": 2412.2,
+          "input_tokens": 66,
+          "output_tokens": 2
+        },
+        {
+          "question": "Change my plan to annual billing",
+          "expected": "B",
+          "answer": "A",
+          "score": 0,
+          "ms": 1272.9,
+          "input_tokens": 64,
+          "output_tokens": 2
+        },
+        {
+          "question": "The sign-in link expired",
+          "expected": "A",
+          "answer": "A",
+          "score": 1,
+          "ms": 1527.74,
+          "input_tokens": 63,
+          "output_tokens": 2
+        },
+        {
+          "question": "Can two editors share a workspace?",
+          "expected": "C",
+          "answer": "C",
+          "score": 1,
+          "ms": 863.78,
+          "input_tokens": 65,
+          "output_tokens": 2
+        },
+        {
+          "question": "How do I restore an older file version?",
+          "expected": "D",
+          "answer": "C",
+          "score": 0,
+          "ms": 1764.93,
+          "input_tokens": 67,
+          "output_tokens": 2
+        },
+        {
+          "question": "I can log in but cannot find my receipt",
+          "expected": "B",
+          "answer": "A",
+          "score": 0,
+          "ms": 1822.41,
+          "input_tokens": 67,
+          "output_tokens": 2
+        },
+        {
+          "question": "My teammate can log in but needs editor rights",
+          "expected": "C",
+          "answer": "C",
+          "score": 1,
+          "ms": 1601.88,
+          "input_tokens": 67,
+          "output_tokens": 2
+        },
+        {
+          "question": "My bill was fine but I am locked out",
+          "expected": "A",
+          "answer": "C",
+          "score": 0,
+          "ms": 1939.01,
+          "input_tokens": 67,
+          "output_tokens": 2
+        },
+        {
+          "question": "Recover a spreadsheet from the trash",
+          "expected": "D",
+          "answer": "C",
+          "score": 0,
+          "ms": 2647.08,
+          "input_tokens": 64,
+          "output_tokens": 2
+        }
+      ]
+    }
+  ]
+}

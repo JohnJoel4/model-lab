@@ -1,0 +1,184 @@
+{
+  "experiment": "12-documents",
+  "metric": "Exact amount",
+  "seed": 42,
+  "device": "cpu",
+  "hardware": "x86_64",
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3",
+  "runs": [
+    {
+      "name": "SmolVLM",
+      "n": 8,
+      "score": 0.0,
+      "median_ms": 1402.6999999999998,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "HuggingFaceTB/SmolVLM-256M-Instruct",
+        "precision": "torch.bfloat16",
+        "first_line_accuracy": 0
+      },
+      "samples": [
+        {
+          "invoice": 400,
+          "total_first": false,
+          "answer": "Note:\n\\$12.46 + \\",
+          "expected": "13.71",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1389.34
+        },
+        {
+          "invoice": 400,
+          "total_first": true,
+          "answer": "Note:\n\\$13.71\n\\",
+          "expected": "13.71",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1331.62
+        },
+        {
+          "invoice": 401,
+          "total_first": false,
+          "answer": "The total due is $23.05.",
+          "expected": "23.05",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1354.5
+        },
+        {
+          "invoice": 401,
+          "total_first": true,
+          "answer": "The total due is $23.05.",
+          "expected": "23.05",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1312.46
+        },
+        {
+          "invoice": 402,
+          "total_first": false,
+          "answer": "The total due is $32.39.",
+          "expected": "32.39",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1473.83
+        },
+        {
+          "invoice": 402,
+          "total_first": true,
+          "answer": "The total due is $32.39.",
+          "expected": "32.39",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1416.06
+        },
+        {
+          "invoice": 403,
+          "total_first": false,
+          "answer": "The total due is $41.73.",
+          "expected": "41.73",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1484.7
+        },
+        {
+          "invoice": 403,
+          "total_first": true,
+          "answer": "The total due is $41.73.",
+          "expected": "41.73",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 1416.47
+        }
+      ]
+    },
+    {
+      "name": "Qwen2-VL",
+      "n": 8,
+      "score": 0.875,
+      "median_ms": 8059.1,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "Qwen/Qwen2-VL-2B-Instruct",
+        "precision": "torch.bfloat16",
+        "first_line_accuracy": 0.875
+      },
+      "samples": [
+        {
+          "invoice": 400,
+          "total_first": false,
+          "answer": "$13.71",
+          "expected": "13.71",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 11010.82
+        },
+        {
+          "invoice": 400,
+          "total_first": true,
+          "answer": "The total due is $13.71.",
+          "expected": "13.71",
+          "first_line_ok": 0,
+          "score": 0,
+          "ms": 10008.05
+        },
+        {
+          "invoice": 401,
+          "total_first": false,
+          "answer": "$23.05",
+          "expected": "23.05",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 8566.85
+        },
+        {
+          "invoice": 401,
+          "total_first": true,
+          "answer": "23.05",
+          "expected": "23.05",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 8217.26
+        },
+        {
+          "invoice": 402,
+          "total_first": false,
+          "answer": "32.39",
+          "expected": "32.39",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 7856.99
+        },
+        {
+          "invoice": 402,
+          "total_first": true,
+          "answer": "32.39",
+          "expected": "32.39",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 7900.94
+        },
+        {
+          "invoice": 403,
+          "total_first": false,
+          "answer": "41.73",
+          "expected": "41.73",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 7490.93
+        },
+        {
+          "invoice": 403,
+          "total_first": true,
+          "answer": "41.73",
+          "expected": "41.73",
+          "first_line_ok": 1,
+          "score": 1,
+          "ms": 7566.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,714 @@
+{
+  "experiment": "09-retrieval",
+  "metric": "Mean reciprocal rank",
+  "seed": 42,
+  "device": "cpu",
+  "hardware": "x86_64",
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3",
+  "runs": [
+    {
+      "name": "BM25",
+      "n": 24,
+      "score": 0.6668004449254449,
+      "median_ms": 0.02,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": null,
+        "index_ms": 0.44,
+        "MRR": {
+          "literal": 1.0,
+          "paraphrase": 0.33360088985088987
+        },
+        "hit_at_3": 0.6666666666666666
+      },
+      "samples": [
+        {
+          "query": "restore deleted files",
+          "group": "literal",
+          "expected": "Restore deleted files from the recycle bin",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.02
+        },
+        {
+          "query": "forgotten password",
+          "group": "literal",
+          "expected": "Reset a forgotten password using email",
+          "top": "Reset a forgotten password using email",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "invite teammate",
+          "group": "literal",
+          "expected": "Invite a teammate to a shared workspace",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "monthly invoice",
+          "group": "literal",
+          "expected": "Download a monthly invoice as PDF",
+          "top": "Download a monthly invoice as PDF",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "cancel subscription",
+          "group": "literal",
+          "expected": "Cancel a subscription before automatic renewal",
+          "top": "Cancel a subscription before automatic renewal",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.04
+        },
+        {
+          "query": "payment card",
+          "group": "literal",
+          "expected": "Update the payment card on a billing account",
+          "top": "Update the payment card on a billing account",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.02
+        },
+        {
+          "query": "export contacts",
+          "group": "literal",
+          "expected": "Export contacts to a CSV spreadsheet",
+          "top": "Export contacts to a CSV spreadsheet",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "two factor authentication",
+          "group": "literal",
+          "expected": "Configure two factor authentication with an app",
+          "top": "Configure two factor authentication with an app",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "pause notifications",
+          "group": "literal",
+          "expected": "Pause email notifications for comments",
+          "top": "Pause email notifications for comments",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "dark mode",
+          "group": "literal",
+          "expected": "Switch the interface to dark mode",
+          "top": "Switch the interface to dark mode",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "display name",
+          "group": "literal",
+          "expected": "Change your account display name",
+          "top": "Change your account display name",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "compress attachments",
+          "group": "literal",
+          "expected": "Compress large attachments before uploading",
+          "top": "Compress large attachments before uploading",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.01
+        },
+        {
+          "query": "I threw away my report by mistake",
+          "group": "paraphrase",
+          "expected": "Restore deleted files from the recycle bin",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.03
+        },
+        {
+          "query": "I cannot remember my login secret",
+          "group": "paraphrase",
+          "expected": "Reset a forgotten password using email",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 2,
+          "score": 0.5,
+          "ms": 0.03
+        },
+        {
+          "query": "Give my colleague access to our project",
+          "group": "paraphrase",
+          "expected": "Invite a teammate to a shared workspace",
+          "top": "Export contacts to a CSV spreadsheet",
+          "rank": 3,
+          "score": 0.3333333333333333,
+          "ms": 0.03
+        },
+        {
+          "query": "Where can I get last month's bill?",
+          "group": "paraphrase",
+          "expected": "Download a monthly invoice as PDF",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 4,
+          "score": 0.25,
+          "ms": 0.03
+        },
+        {
+          "query": "Stop charging me next month",
+          "group": "paraphrase",
+          "expected": "Cancel a subscription before automatic renewal",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 5,
+          "score": 0.2,
+          "ms": 0.02
+        },
+        {
+          "query": "My Visa expired and I have a new one",
+          "group": "paraphrase",
+          "expected": "Update the payment card on a billing account",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 6,
+          "score": 0.16666666666666666,
+          "ms": 0.03
+        },
+        {
+          "query": "Move my address book into Excel",
+          "group": "paraphrase",
+          "expected": "Export contacts to a CSV spreadsheet",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 7,
+          "score": 0.14285714285714285,
+          "ms": 0.03
+        },
+        {
+          "query": "Require a second verification step when signing in",
+          "group": "paraphrase",
+          "expected": "Configure two factor authentication with an app",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 8,
+          "score": 0.125,
+          "ms": 0.1
+        },
+        {
+          "query": "Silence messages whenever someone replies",
+          "group": "paraphrase",
+          "expected": "Pause email notifications for comments",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 9,
+          "score": 0.1111111111111111,
+          "ms": 0.02
+        },
+        {
+          "query": "The white screen hurts my eyes at night",
+          "group": "paraphrase",
+          "expected": "Switch the interface to dark mode",
+          "top": "Switch the interface to dark mode",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 0.03
+        },
+        {
+          "query": "I got married and my profile shows my old surname",
+          "group": "paraphrase",
+          "expected": "Change your account display name",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 11,
+          "score": 0.09090909090909091,
+          "ms": 0.04
+        },
+        {
+          "query": "How can I shrink a file that is too big to send?",
+          "group": "paraphrase",
+          "expected": "Compress large attachments before uploading",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 12,
+          "score": 0.08333333333333333,
+          "ms": 0.04
+        }
+      ]
+    },
+    {
+      "name": "MiniLM",
+      "n": 24,
+      "score": 0.9791666666666666,
+      "median_ms": 7.18,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "sentence-transformers/all-MiniLM-L6-v2",
+        "index_ms": 49.63,
+        "MRR": {
+          "literal": 1.0,
+          "paraphrase": 0.9583333333333334
+        },
+        "hit_at_3": 1.0
+      },
+      "samples": [
+        {
+          "query": "restore deleted files",
+          "group": "literal",
+          "expected": "Restore deleted files from the recycle bin",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 6.28
+        },
+        {
+          "query": "forgotten password",
+          "group": "literal",
+          "expected": "Reset a forgotten password using email",
+          "top": "Reset a forgotten password using email",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 19.17
+        },
+        {
+          "query": "invite teammate",
+          "group": "literal",
+          "expected": "Invite a teammate to a shared workspace",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 26.27
+        },
+        {
+          "query": "monthly invoice",
+          "group": "literal",
+          "expected": "Download a monthly invoice as PDF",
+          "top": "Download a monthly invoice as PDF",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 21.67
+        },
+        {
+          "query": "cancel subscription",
+          "group": "literal",
+          "expected": "Cancel a subscription before automatic renewal",
+          "top": "Cancel a subscription before automatic renewal",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 33.54
+        },
+        {
+          "query": "payment card",
+          "group": "literal",
+          "expected": "Update the payment card on a billing account",
+          "top": "Update the payment card on a billing account",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 15.51
+        },
+        {
+          "query": "export contacts",
+          "group": "literal",
+          "expected": "Export contacts to a CSV spreadsheet",
+          "top": "Export contacts to a CSV spreadsheet",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 6.03
+        },
+        {
+          "query": "two factor authentication",
+          "group": "literal",
+          "expected": "Configure two factor authentication with an app",
+          "top": "Configure two factor authentication with an app",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 6.35
+        },
+        {
+          "query": "pause notifications",
+          "group": "literal",
+          "expected": "Pause email notifications for comments",
+          "top": "Pause email notifications for comments",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 5.99
+        },
+        {
+          "query": "dark mode",
+          "group": "literal",
+          "expected": "Switch the interface to dark mode",
+          "top": "Switch the interface to dark mode",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 5.88
+        },
+        {
+          "query": "display name",
+          "group": "literal",
+          "expected": "Change your account display name",
+          "top": "Change your account display name",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 5.68
+        },
+        {
+          "query": "compress attachments",
+          "group": "literal",
+          "expected": "Compress large attachments before uploading",
+          "top": "Compress large attachments before uploading",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 6.27
+        },
+        {
+          "query": "I threw away my report by mistake",
+          "group": "paraphrase",
+          "expected": "Restore deleted files from the recycle bin",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.44
+        },
+        {
+          "query": "I cannot remember my login secret",
+          "group": "paraphrase",
+          "expected": "Reset a forgotten password using email",
+          "top": "Reset a forgotten password using email",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.43
+        },
+        {
+          "query": "Give my colleague access to our project",
+          "group": "paraphrase",
+          "expected": "Invite a teammate to a shared workspace",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.06
+        },
+        {
+          "query": "Where can I get last month's bill?",
+          "group": "paraphrase",
+          "expected": "Download a monthly invoice as PDF",
+          "top": "Download a monthly invoice as PDF",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.55
+        },
+        {
+          "query": "Stop charging me next month",
+          "group": "paraphrase",
+          "expected": "Cancel a subscription before automatic renewal",
+          "top": "Cancel a subscription before automatic renewal",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.01
+        },
+        {
+          "query": "My Visa expired and I have a new one",
+          "group": "paraphrase",
+          "expected": "Update the payment card on a billing account",
+          "top": "Reset a forgotten password using email",
+          "rank": 2,
+          "score": 0.5,
+          "ms": 7.55
+        },
+        {
+          "query": "Move my address book into Excel",
+          "group": "paraphrase",
+          "expected": "Export contacts to a CSV spreadsheet",
+          "top": "Export contacts to a CSV spreadsheet",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 6.75
+        },
+        {
+          "query": "Require a second verification step when signing in",
+          "group": "paraphrase",
+          "expected": "Configure two factor authentication with an app",
+          "top": "Configure two factor authentication with an app",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.32
+        },
+        {
+          "query": "Silence messages whenever someone replies",
+          "group": "paraphrase",
+          "expected": "Pause email notifications for comments",
+          "top": "Pause email notifications for comments",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.02
+        },
+        {
+          "query": "The white screen hurts my eyes at night",
+          "group": "paraphrase",
+          "expected": "Switch the interface to dark mode",
+          "top": "Switch the interface to dark mode",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 6.92
+        },
+        {
+          "query": "I got married and my profile shows my old surname",
+          "group": "paraphrase",
+          "expected": "Change your account display name",
+          "top": "Change your account display name",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 7.3
+        },
+        {
+          "query": "How can I shrink a file that is too big to send?",
+          "group": "paraphrase",
+          "expected": "Compress large attachments before uploading",
+          "top": "Compress large attachments before uploading",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 9.16
+        }
+      ]
+    },
+    {
+      "name": "BGE",
+      "n": 24,
+      "score": 1.0,
+      "median_ms": 14.54,
+      "peak_allocated_MiB": null,
+      "details": {
+        "checkpoint": "BAAI/bge-small-en-v1.5",
+        "index_ms": 90.06,
+        "MRR": {
+          "literal": 1.0,
+          "paraphrase": 1.0
+        },
+        "hit_at_3": 1.0
+      },
+      "samples": [
+        {
+          "query": "restore deleted files",
+          "group": "literal",
+          "expected": "Restore deleted files from the recycle bin",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.77
+        },
+        {
+          "query": "forgotten password",
+          "group": "literal",
+          "expected": "Reset a forgotten password using email",
+          "top": "Reset a forgotten password using email",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 15.41
+        },
+        {
+          "query": "invite teammate",
+          "group": "literal",
+          "expected": "Invite a teammate to a shared workspace",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.11
+        },
+        {
+          "query": "monthly invoice",
+          "group": "literal",
+          "expected": "Download a monthly invoice as PDF",
+          "top": "Download a monthly invoice as PDF",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.31
+        },
+        {
+          "query": "cancel subscription",
+          "group": "literal",
+          "expected": "Cancel a subscription before automatic renewal",
+          "top": "Cancel a subscription before automatic renewal",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 17.32
+        },
+        {
+          "query": "payment card",
+          "group": "literal",
+          "expected": "Update the payment card on a billing account",
+          "top": "Update the payment card on a billing account",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 12.9
+        },
+        {
+          "query": "export contacts",
+          "group": "literal",
+          "expected": "Export contacts to a CSV spreadsheet",
+          "top": "Export contacts to a CSV spreadsheet",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 12.7
+        },
+        {
+          "query": "two factor authentication",
+          "group": "literal",
+          "expected": "Configure two factor authentication with an app",
+          "top": "Configure two factor authentication with an app",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 13.45
+        },
+        {
+          "query": "pause notifications",
+          "group": "literal",
+          "expected": "Pause email notifications for comments",
+          "top": "Pause email notifications for comments",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 13.3
+        },
+        {
+          "query": "dark mode",
+          "group": "literal",
+          "expected": "Switch the interface to dark mode",
+          "top": "Switch the interface to dark mode",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 12.77
+        },
+        {
+          "query": "display name",
+          "group": "literal",
+          "expected": "Change your account display name",
+          "top": "Change your account display name",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 12.54
+        },
+        {
+          "query": "compress attachments",
+          "group": "literal",
+          "expected": "Compress large attachments before uploading",
+          "top": "Compress large attachments before uploading",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 13.27
+        },
+        {
+          "query": "I threw away my report by mistake",
+          "group": "paraphrase",
+          "expected": "Restore deleted files from the recycle bin",
+          "top": "Restore deleted files from the recycle bin",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 15.08
+        },
+        {
+          "query": "I cannot remember my login secret",
+          "group": "paraphrase",
+          "expected": "Reset a forgotten password using email",
+          "top": "Reset a forgotten password using email",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.56
+        },
+        {
+          "query": "Give my colleague access to our project",
+          "group": "paraphrase",
+          "expected": "Invite a teammate to a shared workspace",
+          "top": "Invite a teammate to a shared workspace",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.55
+        },
+        {
+          "query": "Where can I get last month's bill?",
+          "group": "paraphrase",
+          "expected": "Download a monthly invoice as PDF",
+          "top": "Download a monthly invoice as PDF",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 15.48
+        },
+        {
+          "query": "Stop charging me next month",
+          "group": "paraphrase",
+          "expected": "Cancel a subscription before automatic renewal",
+          "top": "Cancel a subscription before automatic renewal",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.12
+        },
+        {
+          "query": "My Visa expired and I have a new one",
+          "group": "paraphrase",
+          "expected": "Update the payment card on a billing account",
+          "top": "Update the payment card on a billing account",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 15.43
+        },
+        {
+          "query": "Move my address book into Excel",
+          "group": "paraphrase",
+          "expected": "Export contacts to a CSV spreadsheet",
+          "top": "Export contacts to a CSV spreadsheet",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.35
+        },
+        {
+          "query": "Require a second verification step when signing in",
+          "group": "paraphrase",
+          "expected": "Configure two factor authentication with an app",
+          "top": "Configure two factor authentication with an app",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 26.67
+        },
+        {
+          "query": "Silence messages whenever someone replies",
+          "group": "paraphrase",
+          "expected": "Pause email notifications for comments",
+          "top": "Pause email notifications for comments",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 15.91
+        },
+        {
+          "query": "The white screen hurts my eyes at night",
+          "group": "paraphrase",
+          "expected": "Switch the interface to dark mode",
+          "top": "Switch the interface to dark mode",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.53
+        },
+        {
+          "query": "I got married and my profile shows my old surname",
+          "group": "paraphrase",
+          "expected": "Change your account display name",
+          "top": "Change your account display name",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 14.96
+        },
+        {
+          "query": "How can I shrink a file that is too big to send?",
+          "group": "paraphrase",
+          "expected": "Compress large attachments before uploading",
+          "top": "Compress large attachments before uploading",
+          "rank": 1,
+          "score": 1.0,
+          "ms": 17.01
+        }
+      ]
+    }
+  ]
+}

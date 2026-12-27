@@ -1,6 +1,6 @@
 # Model Lab
 
-Seven head-to-head comparisons of well-known pretrained AI models. Each one asks a plain question, runs both models on the same input, and measures the answer where there is something to measure.
+Fourteen comparisons of pretrained AI models. Start with the seven [original results](#results) or explore the [advanced notebooks](advanced/) on model size, retrieval, reasoning, document extraction, quantization and LoRA. The advanced index separates measured results from partial runs and GPU requirements.
 
 **[Explore the results](https://www.johnmota.com/model-lab)** · **[Read the articles](https://www.johnmota.com/blogs)** · **[Portfolio](https://www.johnmota.com)**
 
@@ -24,7 +24,7 @@ Built by [John Joel Mota](https://www.johnmota.com), Senior AI Software Engineer
 
 The numbers behind every row are in [`results/`](results), and every chart is in [`figures/`](figures).
 
-## How the tests were kept fair
+## How the original seven tests were kept fair
 
 - **Fixed samples.** COCO photos are taken in ID order, never picked by hand.
 - **No training photos.** Imagenette's validation split contains ImageNet *training* images. Only files from the real ImageNet validation set are used.
@@ -34,7 +34,7 @@ The numbers behind every row are in [`results/`](results), and every chart is in
 
 ## Run it yourself
 
-Open any notebook in Colab from the table, or:
+For the original seven, open a notebook in Colab from the table or run locally:
 
 ```bash
 git clone https://github.com/JohnJoel4/model-lab && cd model-lab
@@ -42,12 +42,13 @@ pip install torch torchvision -r requirements.txt jupyter
 jupyter lab notebooks/
 ```
 
-The first run downloads model weights and test photos. Everything works without a GPU. `07-generation` is much faster with one: on a CPU it took about 18 minutes of drawing time and needs 16 GB of memory.
+The first run downloads model weights and test photos. The original seven work without a GPU. `07-generation` is much faster with one: on a CPU it took about 18 minutes of drawing time and needs 16 GB of memory.
 
 ## What is here
 
 | Path | What it is |
 |---|---|
+| `advanced/` | Experiments 08–14, with separate setup and measured results |
 | `notebooks/` | The seven comparisons, with their outputs saved |
 | `lab.py` | Shared timing, intervals, chart style and data download |
 | `scripts/build_notebooks.py` | Source of the notebooks: edit here, then run it |
